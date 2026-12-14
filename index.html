@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FÉXTØH MARKET</title>
+
+<style>
+:root {
+    --orange: #ff7900;
+    --dark: #101d35;
+    --light: #f4f6fa;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.hero {
+    background: linear-gradient(120deg, #101d35, #263f68);
+    color: white;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #e56800;
+}
+
+.section {
+    padding: 35px 5%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 26px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 14px;
+}
+
+.category {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0000000c;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    color: var(--orange);
+}
+
+.category .icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    margin-bottom: 8px;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.product-info small {
+    color: #777;
+}
+
+.product-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.product-buttons button {
+    flex: 1;
+    font-size: 12px;
+    padding: 10px 5px;
+}
+
+.form-container {
+    max-width: 550px;
+    background: white;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline-color: var(--orange);
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-container button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.dashboard {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #fff3e7;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.stat h3 {
+    color: var(--orange);
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: var(--orange);
+}
+
+.badge {
+    background: #fff0df;
+    color: #e56800;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+    grid-column: 1/-1;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .product img {
+        height: 130px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FÉXTØH <span>MARKET</span></div>
+
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('shop')">Shop</a>
+        <a onclick="showSection('seller')">Become Seller</a>
+        <a onclick="showSection('dashboard')">Dashboard</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="hero">
+    <h1>Welcome to <span>FÉXTØH MARKET</span></h1>
+
+    <p>
+        Discover amazing products.<br>
+        Connect with sellers. Shop with confidence.
+    </p>
+
+    <button class="btn" onclick="showSection('shop')">
+        Explore Products →
+    </button>
+
+    <br><br>
+
+    <button class="btn" onclick="showSection('seller')">
+        Start Selling Today
+    </button>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h2>Shop By Category</h2>
+        <p>Find what you are looking for.</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('Electronics')">
+            <div class="icon">📱</div>
+            Electronics
+        </div>
+
+        <div class="category" onclick="filterCategory('Fashion')">
+            <div class="icon">👕</div>
+            Fashion
+        </div>
+
+        <div class="category" onclick="filterCategory('Shoes')">
+            <div class="icon">👟</div>
+            Shoes
+        </div>
+
+        <div class="category" onclick="filterCategory('Furniture')">
+            <div class="icon">🪑</div>
+            Furniture
+        </div>
+
+        <div class="category" onclick="filterCategory('Beauty')">
+            <div class="icon">🧴</div>
+            Beauty
+        </div>
+
+        <div class="category" onclick="filterCategory('Other')">
+            <div class="icon">📦</div>
+            Other
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h2>Featured Products</h2>
+        <p>Explore products available in our marketplace.</p>
+    </div>
+
+    <div class="products" id="featuredProducts"></div>
+</div>
+
+</section>
+
+<!-- SHOP -->
+
+<section id="shop" class="hidden">
+
+<div class="section">
+
+    <div class="section-title">
+        <h2>Our Marketplace 🛍️</h2>
+        <p>Discover products from different sellers.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search products..."
+        oninput="renderProducts()">
+    </div>
+
+    <div style="text-align:center;margin-bottom:20px;">
+        <select id="categoryFilter"
+        onchange="renderProducts()"
+        style="max-width:300px;">
+            <option value="All">All Categories</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Shoes</option>
+            <option>Furniture</option>
+            <option>Beauty</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="products" id="allProducts"></div>
+
+</div>
+</section>
+
+<!-- SELLER REGISTRATION -->
+
+<section id="seller" class="hidden">
+
+<div class="section">
+
+    <div class="section-title">
+        <h2>Become a Seller 🏪</h2>
+        <p>Start showcasing your products on FÉXTØH MARKET.</p>
+    </div>
+
+    <div class="form-container">
+
+        <form id="sellerForm">
+
+            <label>Business / Seller Name</label>
+            <input id="sellerName" required
+            placeholder="Enter your business name">
+
+            <label>Email Address</label>
+            <input id="sellerEmail" type="email" required
+            placeholder="Enter your email">
+
+            <label>WhatsApp Number</label>
+            <input id="sellerPhone" required
+            placeholder="Example: 254712345678">
+
+            <label>Create Password</label>
+            <input id="sellerPassword" type="password"
+            minlength="6" required
+            placeholder="At least 6 characters">
+
+            <button class="btn" type="submit">
+                Register as Seller
+            </button>
+
+        </form>
+
+        <p style="margin-top:15px;color:#777;font-size:12px;">
+            Demo registration only. Do not use a real password.
+            Real seller accounts require secure backend authentication.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<div class="section">
+
+    <div class="section-title">
+        <h2>Seller Dashboard 📊</h2>
+        <p>Manage your marketplace products.</p>
+    </div>
+
+    <div class="dashboard">
+
+        <h3 id="welcomeSeller">Welcome, Seller!</h3>
+
+        <div class="dashboard-stats">
+
+            <div class="stat">
+                Products
+                <h3 id="productCount">0</h3>
+            </div>
+
+            <div class="stat">
+                Seller Status
+                <h3 style="font-size:17px;">Active Demo</h3>
+            </div>
+
+        </div>
+
+        <h3 style="margin:20px 0;">Add New Product</h3>
+
+        <form id="productForm">
+
+            <label>Product Name</label>
+            <input id="productName" required
+            placeholder="Example: Samsung Phone">
+
+            <label>Product Price (KSh)</label>
+            <input id="productPrice" type="number"
+            min="1" required placeholder="Enter price">
+
+            <label>Category</label>
+            <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Shoes</option>
+                <option>Furniture</option>
+                <option>Beauty</option>
+                <option>Other</option>
+            </select>
+
+            <label>Product Description</label>
+            <textarea id="productDescription" required
+            placeholder="Describe your product"></textarea>
+
+            <label>Product Picture</label>
+            <input id="productImage" type="file"
+            accept="image/*" required>
+
+            <button class="btn" type="submit">
+                + Publish Product
+            </button>
+
+        </form>
+
+        <hr style="margin:25px 0;border:0;border-top:1px solid #ddd;">
+
+        <h3>My Products</h3>
+
+        <div class="products" id="myProducts"
+        style="margin-top:20px;"></div>
+
+        <br>
+
+        <button class="btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>FÉXTØH <span>MARKET</span></h2>
+
+    <p>Your Marketplace. Your Business. Your Opportunity.</p>
+
+    <p>Connecting Buyers and Sellers Across Kenya 🇰🇪</p>
+
+    <p>© 2026 FÉXTØH MARKET. All Rights Reserved.</p>
+
+    <small>Powered by FÉXTØH FG</small>
+</footer>
+
+<script>
+
+let products = JSON.parse(
+    localStorage.getItem("fextoh_products") || "[]"
+);
+
+let currentSeller = JSON.parse(
+    localStorage.getItem("fextoh_seller") || "null"
+);
+
+function saveProducts() {
+    localStorage.setItem(
+        "fextoh_products",
+        JSON.stringify(products)
+    );
+}
+
+function showSection(section) {
+
+    ["home","shop","seller","dashboard"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(section).classList.remove("hidden");
+
+    if(section === "shop") renderProducts();
+    if(section === "dashboard") updateDashboard();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function filterCategory(category) {
+    showSection("shop");
+    document.getElementById("categoryFilter").value = category;
+    renderProducts();
+}
+
+function renderProducts() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const category = document.getElementById("categoryFilter")
+        .value;
+
+    const filtered = products.filter(p => {
+
+        const matchesSearch =
+            p.name.toLowerCase().includes(search) ||
+            p.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "All" || p.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    const container = document.getElementById("allProducts");
+
+    if(filtered.length === 0) {
+        container.innerHTML =
+        '<div class="empty">No products found. Check again later!</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(p => productCard(p)).join("");
+}
+
+function productCard(p) {
+
+    return `
+    <div class="product">
+
+        <img src="${p.image}" alt="Product">
+
+        <div class="product-info">
+
+            <span class="badge">${p.category}</span>
+
+            <h3 style="margin-top:10px;">${escapeHTML(p.name)}</h3>
+
+            <p class="price">KSh ${Number(p.price).toLocaleString()}</p>
+
+            <small>Seller: ${escapeHTML(p.seller)}</small>
+
+            <p style="font-size:13px;margin-top:9px;">
+                ${escapeHTML(p.description)}
+            </p>
+
+            <div class="product-buttons">
+
+                <button class="btn"
+                onclick="orderProduct('${p.id}')">
+                    Order
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+// SELLER REGISTRATION
+
+document.getElementById("sellerForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const seller = {
+        name: document.getElementById("sellerName").value.trim(),
+        email: document.getElementById("sellerEmail").value.trim(),
+        phone: document.getElementById("sellerPhone").value.trim()
+    };
+
+    if(!seller.name || !seller.phone || !seller.email) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    currentSeller = seller;
+
+    localStorage.setItem(
+        "fextoh_seller",
+        JSON.stringify(currentSeller)
+    );
+
+    alert("Welcome to FÉXTØH MARKET, " + seller.name + "!");
+
+    this.reset();
+
+    showSection("dashboard");
+
+});
+
+// ADD PRODUCT
+
+document.getElementById("productForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if(!currentSeller) {
+        alert("Please register as a seller first.");
+        showSection("seller");
+        return;
+    }
+
+    const file = document.getElementById("productImage").files[0];
+
+    if(!file) {
+        alert("Please select a product picture.");
+        return;
+    }
+
+    if(!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if(file.size > 1024 * 1024) {
+        alert("Image is too large. Please use an image below 1MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        const product = {
+            id: Date.now().toString(),
+            name: document.getElementById("productName").value.trim(),
+            price: Number(document.getElementById("productPrice").value),
+            category: document.getElementById("productCategory").value,
+            description: document.getElementById("productDescription").value.trim(),
+            image: reader.result,
+            seller: currentSeller.name,
+            phone: currentSeller.phone
+        };
+
+        products.push(product);
+
+        try {
+            saveProducts();
+        } catch(error) {
+            products.pop();
+            alert("Storage is full. Please use a smaller image.");
+            return;
+        }
+
+        alert("Product successfully published!");
+
+        this.reset();
+
+        updateDashboard();
+        renderProducts();
+        renderFeatured();
+
+    }.bind(this);
+
+    reader.readAsDataURL(file);
+
+});
+
+// WHATSAPP ORDER
+
+function orderProduct(id) {
+
+    const p = products.find(item => item.id === id);
+
+    if(!p) return;
+
+    let phone = p.phone.replace(/\D/g,"");
+
+    if(phone.startsWith("0")) {
+        phone = "254" + phone.substring(1);
+    }
+
+    const message =
+    "Hello, I am interested in buying " +
+    p.name + ". Price: KSh " + p.price +
+    ". I found your product on FÉXTØH MARKET.";
+
+    if(!phone) {
+        alert("Seller contact is unavailable.");
+        return;
+    }
+
+    window.open(
+        "https://wa.me/" + phone + "?text=" +
+        encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+// DASHBOARD
+
+function updateDashboard() {
+
+    if(!currentSeller) {
+        document.getElementById("welcomeSeller").innerText =
+        "Please register to access your seller dashboard.";
+
+        document.getElementById("productCount").innerText = "0";
+
+        document.getElementById("myProducts").innerHTML =
+        '<p>Please register as a seller first.</p>';
+
+        return;
+    }
+
+    document.getElementById("welcomeSeller").innerText =
+    "Welcome, " + currentSeller.name + "!";
+
+    const mine = products.filter(
+        p => p.phone === currentSeller.phone
+    );
+
+    document.getElementById("productCount").innerText =
+    mine.length;
+
+    const container = document.getElementById("myProducts");
+
+    if(mine.length === 0) {
+        container.innerHTML =
+        '<div class="empty">You have not published any products yet.</div>';
+        return;
+    }
+
+    container.innerHTML = mine.map(p => `
+
+        <div class="product">
+
+            <img src="${p.image}">
+
+            <div class="product-info">
+
+                <h3>${escapeHTML(p.name)}</h3>
+
+                <p class="price">
+                KSh ${Number(p.price).toLocaleString()}
+                </p>
+
+                <button class="btn"
+                onclick="deleteProduct('${p.id}')">
+                    Delete Product
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+function deleteProduct(id) {
+
+    if(!confirm("Are you sure you want to delete this product?")) {
+        return;
+    }
+
+    products = products.filter(p => p.id !== id);
+
+    saveProducts();
+
+    updateDashboard();
+    renderProducts();
+    renderFeatured();
+}
+
+function renderFeatured() {
+
+    const container = document.getElementById("featuredProducts");
+
+    const featured = products.slice(-4).reverse();
+
+    if(featured.length === 0) {
+        container.innerHTML =
+        '<div class="empty">Be the first seller to publish a product!</div>';
+        return;
+    }
+
+    container.innerHTML = featured.map(p => productCard(p)).join("");
+}
+
+function logout() {
+
+    if(!confirm("Do you want to log out?")) return;
+
+    currentSeller = null;
+
+    localStorage.removeItem("fextoh_seller");
+
+    showSection("home");
+}
+
+// INITIALIZE
+
+document.getElementById("searchInput").value = "";
+
+renderProducts();
+renderFeatured();
+
+</script>
+
+</body>
+</html>
